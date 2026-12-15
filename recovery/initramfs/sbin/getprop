@@ -1,0 +1,19 @@
+#!/sbin/sh
+# Minimal getprop implementation backed by /etc/recovery.prop.
+PROP_FILE="/etc/recovery.prop"
+[ -r "$PROP_FILE" ] || exit 0
+if [ "$#" -eq 0 ]; then
+    while IFS='=' read -r key val; do
+        [ -n "$key" ] || continue
+        printf '[%s]: [%s]\n' "$key" "$val"
+    done < "$PROP_FILE"
+    exit 0
+fi
+target="$1"
+while IFS='=' read -r key val; do
+    if [ "$key" = "$target" ]; then
+        printf '%s\n' "$val"
+        exit 0
+    fi
+done < "$PROP_FILE"
+exit 0

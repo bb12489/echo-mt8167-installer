@@ -1,0 +1,3 @@
+keystone-engine
+pyusb
+libusb-package; sys_platform == "win32"

@@ -1,0 +1,49 @@
+name: Build & Test Echo MT8167 Installer
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install ARM cross-compiler and Python deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf \
+            libc6-dev-armhf-cross linux-libc-dev-armhf-cross \
+            git python3 python3-pip
+          python3 -m pip install --break-system-packages keystone-engine pyusb
+
+      - name: Build static ARM recovery helpers, standalone adbd, and mini-Linux initramfs
+        run: |
+          chmod +x recovery/build_binaries.sh
+          ./recovery/build_binaries.sh build/recovery
+
+      - name: Run unit and native C harness tests
+        run: |
+          python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Package OEM-free release archive
+        run: |
+          python3 tools/package_release.py \
+            --initramfs build/recovery/crumpet-initramfs.cpio.gz \
+            --output dist
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: echo-mt8167-installer
+          path: |
+            dist/echo-mt8167-installer.zip
+            dist/echo-mt8167-installer.zip.sha256
+            build/recovery/crumpet-initramfs.cpio.gz
+            build/recovery/initramfs-manifest.json

@@ -1,0 +1,46 @@
+{
+  "slot_entry_sha256": "16e13fcb79d43b941d1d1fcee87b6f2c23c5e7f673fd3021c80dc024ac65c299",
+  "busybox_sha256": "940d54b9069f23e51b2425471318a8b8930891132ac4eb3d2421dfcbb1579287",
+  "adbd_patches": [
+    {
+      "name": "fireos-ns6575-8349n",
+      "source_sha256": "977fd1ad2dbcc751699005005d1ed1e9930ec5972ab1178438b00619e0f12131",
+      "offset": 1430,
+      "expected_hex": "19f02dfb",
+      "replacement_hex": "012000bf",
+      "patched_sha256": "cf9aad2ceb25219201144570a754c09a1d5184c80f20ce08ed6517fb017c9b64"
+    },
+    {
+      "name": "fireos-doebrite-ns65751-8888n",
+      "source_sha256": "b3153e0fd1ea89361ceb9985e423f8640bc69a3d9d1c7d414aab0d3f3a7380e4",
+      "offset": 1430,
+      "expected_hex": "19f02dfb",
+      "replacement_hex": "012000bf",
+      "patched_sha256": "8b5459f9609803265476fbf170b26386f490a758e5b7a84379ef90c8f83592de"
+    },
+    {
+      "name": "fireos-doebrite3-ns6561-4955n",
+      "source_sha256": "7d58e67ce1f82ad355f503b0d100798ca4bb6727a51bb866c9051dc244087651",
+      "offset": 1430,
+      "expected_hex": "19f0d5fa",
+      "replacement_hex": "012000bf",
+      "patched_sha256": "9807345a506fc59578b379d354e4e5b44502bd7cac0e02f7992dc8c11f4cc592"
+    },
+    {
+      "name": "fireos-crumpet-ns6566-6813n",
+      "source_sha256": "83b28e43753ef27df179d8909cfe8a9eef6b4e5d56766aa0875358cdee8dc29f",
+      "offset": 1430,
+      "expected_hex": "19f02dfb",
+      "replacement_hex": "012000bf",
+      "patched_sha256": "792b87c929f361f1cafad8ff7803dd9ac7e25b047adcf19b16126ccb36ce3a7e"
+    },
+    {
+      "name": "fireos-crumpet-ns6561-4955n",
+      "source_sha256": "498909cb85487743ff425169c74fcc5546d5f88474a3cdcc9c8dd63d438c3cb4",
+      "offset": 1430,
+      "expected_hex": "19f0d5fa",
+      "replacement_hex": "012000bf",
+      "patched_sha256": "088cb00a4284129f2031f0fe59c82983f09588ae95051357c9e23c8e08231de1"
+    }
+  ]
+}

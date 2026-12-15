@@ -1,0 +1,13 @@
+Echo MT8167 Mini-Linux RAM Recovery & Host Installer
+
+Third-party open-source components (separate standalone executables, not linked
+into original code):
+- `assets/root-adb/busybox`: statically linked ARM BusyBox v1.38.0 (GPLv2,
+  https://busybox.net/).
+- Standalone `adbd` built in CI from upstream AOSP/Arduino `adbd`
+  (Apache-2.0, https://github.com/arduino/adbd).
+
+No Amazon firmware binaries are stored in this repository. Required signed
+Fire OS 6.5.4.8 (NS6548/3252) stock components (kernel zImage-dtb, donor
+preloader, donor ATF) are fetched on demand via HTTP Range requests from
+Amazon's official OTA CDN and verified against pinned SHA-256 hashes.

@@ -1,0 +1,10 @@
+{
+  "write_data": false,
+  "wifi": {
+    "ssid": "",
+    "password": ""
+  },
+  "adb": {
+    "public_key_file": ""
+  }
+}

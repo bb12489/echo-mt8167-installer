@@ -1,0 +1,127 @@
+#!/sbin/busybox sh
+# Minimal PID-1 init for Echo MT8167 RAM Recovery (no Android init).
+# Sets up proc/sys/dev, BusyBox applets, MTD/UBI nodes, and root ADB over USB FunctionFS.
+set -u
+
+export PATH=/sbin:/bin:/usr/bin:/system/bin
+
+/sbin/busybox mkdir -p /proc /sys /dev /tmp /bin /usr/bin /system/bin /etc /mnt /data /cache /persist /system
+/sbin/busybox --install -s /bin
+/sbin/busybox ln -sf /sbin/busybox /sbin/sh
+/sbin/busybox ln -sf /sbin/busybox /system/bin/sh
+/sbin/busybox ln -sf /sbin/busybox /sbin/sha256sum
+
+# Some stock MT8167 kernels have no devtmpfs. Create essential nodes first so
+# later shell redirections cannot turn /dev/null into a regular file.
+for spec in "null 666 1 3" "zero 666 1 5" "full 666 1 7" "random 666 1 8" "urandom 666 1 9" "kmsg 600 1 11" "ptmx 666 5 2" "console 600 5 1"; do
+    set -- $spec
+    if [ ! -c "/dev/$1" ]; then
+        /sbin/busybox rm -f "/dev/$1"
+        /sbin/busybox mknod -m "$2" "/dev/$1" c "$3" "$4"
+    fi
+done
+
+mount -t proc proc /proc 2>/dev/null || true
+mount -t sysfs sysfs /sys 2>/dev/null || true
+mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
+mkdir -p /dev/pts /dev/mtd /dev/block /dev/usb-ffs /dev/usb-ffs/adb
+mount -t devpts devpts /dev/pts 2>/dev/null || true
+mount -t tmpfs -o mode=0755 tmpfs /tmp 2>/dev/null || true
+
+# Create canonical MTD character device nodes directly at /dev/mtd/mtdN so
+# readlink -f /dev/crumpet/mtd/<name> resolves to /dev/mtd/mtdN (required by
+# crumpet-mtd / crumpet-bootchain / crumpet-rollback-mtd). Also keep /dev/mtdN.
+for link in /sys/class/mtd/mtd[0-9]*; do
+    [ -e "$link" ] || continue
+    base=${link##*/}
+    case "$base" in
+        *ro) continue ;;
+    esac
+    [ -r "$link/dev" ] || continue
+    devnum=$(/sbin/busybox cat "$link/dev")
+    major=${devnum%%:*}
+    minor=${devnum##*:}
+    if [ ! -c "/dev/mtd/$base" ]; then
+        /sbin/busybox rm -f "/dev/mtd/$base"
+        /sbin/busybox mknod -m 600 "/dev/mtd/$base" c "$major" "$minor" || true
+    fi
+    if [ ! -c "/dev/$base" ]; then
+        /sbin/busybox mknod -m 600 "/dev/$base" c "$major" "$minor" || true
+    fi
+done
+
+# Detect slot_suffix and device model from /proc/cmdline and device-tree.
+slot_suffix="_b"
+for tok in $(cat /proc/cmdline 2>/dev/null); do
+    case "$tok" in
+        androidboot.slot_suffix=*) slot_suffix=${tok#androidboot.slot_suffix=} ;;
+    esac
+done
+
+device_name="crumpet"
+if [ -r /proc/device-tree/compatible ]; then
+    compat=$(tr '\0' ' ' < /proc/device-tree/compatible 2>/dev/null || true)
+    case "$compat" in
+        *doebrite*) device_name="doebrite" ;;
+        *crumpet*) device_name="crumpet" ;;
+    esac
+fi
+
+cat > /etc/recovery.prop <<EOF
+ro.product.device=${device_name}
+ro.product.name=${device_name}
+ro.product.model=${device_name}-recovery
+ro.product.brand=Amazon
+ro.build.product=${device_name}
+ro.hardware=mt8167
+ro.serialno=0123456789ABCDEF
+ro.boot.slot_suffix=${slot_suffix}
+ro.echo.recovery=mini-1
+ro.adb.secure=0
+service.adb.root=1
+EOF
+
+# Attach UBI containers and create /dev/crumpet/* symlinks (non-fatal if NAND is blank).
+if [ -x /sbin/crumpet-storage.sh ]; then
+    /sbin/sh /sbin/crumpet-storage.sh --init || true
+fi
+# Mirror any ubiblock* device nodes into /dev/block/ if devtmpfs placed them directly in /dev/.
+for blk in /dev/ubiblock*; do
+    [ -b "$blk" ] || continue
+    ln -sf "$blk" "/dev/block/${blk##*/}"
+done
+
+# Configure MT8167 USB peripheral mode + android_usb FunctionFS for ADB.
+# Sysfs string writes must not include a trailing newline (otherwise the ADB
+# serial and USB product string carry embedded LF bytes).
+[ -w /sys/devices/platform/mt_usb/cmode ] && printf '%s' 1 > /sys/devices/platform/mt_usb/cmode
+mount -t functionfs adb /dev/usb-ffs/adb 2>/dev/null || true
+
+USB_SYS="/sys/class/android_usb/android0"
+if [ -d "$USB_SYS" ]; then
+    printf '%s' 0 > "$USB_SYS/enable" 2>/dev/null || true
+    printf '%s' 18D1 > "$USB_SYS/idVendor" 2>/dev/null || true
+    printf '%s' D001 > "$USB_SYS/idProduct" 2>/dev/null || true
+    [ -w "$USB_SYS/f_ffs/aliases" ] && printf '%s' adb > "$USB_SYS/f_ffs/aliases" 2>/dev/null || true
+    printf '%s' adb > "$USB_SYS/functions" 2>/dev/null || true
+    printf '%s' "Amazon" > "$USB_SYS/iManufacturer" 2>/dev/null || true
+    printf '%s' "${device_name}-recovery" > "$USB_SYS/iProduct" 2>/dev/null || true
+    printf '%s' "0123456789ABCDEF" > "$USB_SYS/iSerial" 2>/dev/null || true
+fi
+
+echo "echo-mt8167 mini-linux recovery ready (device=${device_name})" > /dev/kmsg 2>/dev/null || true
+
+# Start root adbd and enable USB gadget once ep0 is registered.
+while true; do
+    if [ -x /sbin/adbd ]; then
+        /sbin/adbd --device_banner=recovery &
+        adbd_pid=$!
+        sleep 1
+        [ -w "$USB_SYS/enable" ] && printf '%s' 1 > "$USB_SYS/enable" 2>/dev/null || true
+        wait "$adbd_pid" || true
+        [ -w "$USB_SYS/enable" ] && printf '%s' 0 > "$USB_SYS/enable" 2>/dev/null || true
+    else
+        echo "ERROR: /sbin/adbd missing in initramfs" > /dev/kmsg 2>/dev/null || true
+        sleep 5
+    fi
+done

@@ -1,0 +1,144 @@
+{
+  "format": 2,
+  "hashes": {
+    "firmware_bridge.bin": "350f7636646ab3795cb84670dcd81e55341fde76005f45ef983d3c7fb40e8350",
+    "block4_bootstrap_patch.bin": "e04802b321e06f62320e04d3880b47bac63eb34c1a4bfb815b77ba958e249b15"
+  },
+  "derived_hashes": {
+    "block4_bootstrap.bin": "f8eee8ed46f43d7bb9f4166c7157490af9857151451fbd3ba8f4f589b34c934b",
+    "tee1_block0.bin": "a2d51efe724fd297a65f21812919902f9de5d3e56afb908009e845f91ec9e504",
+    "tee1_zero_block": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "stock_pvt.dtb": "d83ae5489b7a3bb6b7d1a86dd45192cc2656aed47cb06caf9dae8988f98da766",
+    "firmware_template.dtb": "c986c803991cf46e8be9f253a4e6c1c1e75cbf2504506a152e369f921676bef2",
+    "oem_code.bin": "c9c9da590777086f95c12ef7471dfc333bd1b6f5c5e7cf512223394e91327cc7"
+  },
+  "stock_reference": {
+    "boot0_brlyt_sha256": "a3f0a02da35987144da0b011d79c25e82ea53eb8106021fb96c994c029aa22a0",
+    "boot0_tail_sha256": "acf70b4852c7efc0c09de8776cbe9b5d555003e0e1622692f9bed180f01ea8a9",
+    "boot0_after_donor_sha256": "bce7d4c01f5062bdb48159d467f9bbdbc2e2acfe72d31b4a24c4e951670ea074",
+    "oem_code_offset": 33536,
+    "oem_code_size": 150784,
+    "tee1_size": 5242880,
+    "tee1_blocks_sha256": {
+      "0": "b2be7882a07971eb83b2b720a0c7fe4ded8cb0b8b98aeaa34002712fe8c48a5a",
+      "1": "69ac15c9f54e5f4dfea7527dcca6df999f61740e526c6fb0d68b91e5baba54e3",
+      "2": "d468a75e65752dd1a60e1a573c9e04bf62942d60dea4ae8870cc5e155ff1a1a8",
+      "3": "f338ba8a8950fa6d12cedf97e69890215ae4ce73ad80d6f8ca68a1bcf9f5ddf1",
+      "4": "748053110d9ef28a087e85622be02dec11c718aede29338ba92aed400a0b00e3",
+      "11": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b"
+    },
+    "tee2_size": 5242880,
+    "tee2_atf_offset": 0,
+    "tee2_atf_size": 54784,
+    "tee2_atf_sha256": "87b19f51123c1b4f530225b2607ec8d21833899e234cab1d7e5f1dc995bbcae0",
+    "tee2_tee_offset": 55296,
+    "tee2_tee_size": 2305024,
+    "tee2_tee_sha256": "8e7265469558ca975b7c12d945a02e85106ca35153cdbb2b2c164467c6b8cd73",
+    "lk_body_size": 233532,
+    "lk_body_sha256": "088639251451affc04b21b8491fe46b0e315c307d1fb4f14033aeee812be5b41",
+    "lk_selectors": {
+      "0180001500020021": "amzn,crumpet-mp-prq",
+      "0180001400020018": "amzn,crumpet-pvt",
+      "0180001300020018": "amzn,crumpet-dvt",
+      "0180000210020018": "amzn,crumpet-evt1",
+      "0180000200020018": "amzn,crumpet-evt",
+      "0180000100020018": "amzn,crumpet-hvt",
+      "ffffff0000000000": "amzn,crumpet"
+    }
+  },
+  "stock_profiles": [
+    {
+      "name": "ns6571",
+      "description": "Fire OS NS6571/6176 through NS65751/8888 (PL 20231103, ATF 0xD600)",
+      "boot0_tail_sha256": "acf70b4852c7efc0c09de8776cbe9b5d555003e0e1622692f9bed180f01ea8a9",
+      "boot0_after_donor_sha256": "bce7d4c01f5062bdb48159d467f9bbdbc2e2acfe72d31b4a24c4e951670ea074",
+      "oem_code_sha256": "c9c9da590777086f95c12ef7471dfc333bd1b6f5c5e7cf512223394e91327cc7",
+      "tee1_blocks_sha256": {
+        "0": "b2be7882a07971eb83b2b720a0c7fe4ded8cb0b8b98aeaa34002712fe8c48a5a",
+        "1": "69ac15c9f54e5f4dfea7527dcca6df999f61740e526c6fb0d68b91e5baba54e3",
+        "2": "d468a75e65752dd1a60e1a573c9e04bf62942d60dea4ae8870cc5e155ff1a1a8",
+        "3": "f338ba8a8950fa6d12cedf97e69890215ae4ce73ad80d6f8ca68a1bcf9f5ddf1",
+        "4": "748053110d9ef28a087e85622be02dec11c718aede29338ba92aed400a0b00e3",
+        "11": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b"
+      },
+      "tee2_atf_offset": 0,
+      "tee2_atf_size": 54784,
+      "tee2_atf_sha256": "87b19f51123c1b4f530225b2607ec8d21833899e234cab1d7e5f1dc995bbcae0",
+      "tee2_tee_offset": 55296,
+      "tee2_tee_size": 2305024,
+      "tee2_tee_sha256": "8e7265469558ca975b7c12d945a02e85106ca35153cdbb2b2c164467c6b8cd73"
+    },
+    {
+      "name": "ns6566",
+      "description": "Fire OS NS6566/6813 through NS6570/6086 (PL 20231103, ATF 0xE600)",
+      "boot0_tail_sha256": "acf70b4852c7efc0c09de8776cbe9b5d555003e0e1622692f9bed180f01ea8a9",
+      "boot0_after_donor_sha256": "bce7d4c01f5062bdb48159d467f9bbdbc2e2acfe72d31b4a24c4e951670ea074",
+      "oem_code_sha256": "c9c9da590777086f95c12ef7471dfc333bd1b6f5c5e7cf512223394e91327cc7",
+      "tee1_blocks_sha256": {
+        "0": "7829c108ec2d1f6191097921523bf48f7b97b9e1a51706d2f1ab81619112879d",
+        "1": "d8fb2b740699cab251ff1e696c6bad6f6d37387ff9fef33e2eababbcad8483f7",
+        "2": "8be1c9a53616973eea51be58f8a82e95f7d9677abd015f2961d46772a5be4bb4",
+        "3": "caa3dd9a8e4b1c3a3bb6d8d5d38d18cb42ff0a8b4b34b9177082c5723cae05df",
+        "4": "846f2acdd6741612175f2bbc11d3beb8768ba3b7906c25b76a53f0019189a46c",
+        "11": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b"
+      },
+      "tee2_atf_offset": 0,
+      "tee2_atf_size": 58880,
+      "tee2_atf_sha256": "c119db108395444a6673916687028b2139c5d52e8620cbf2b8624ed647c8ecb0",
+      "tee2_tee_offset": 59392,
+      "tee2_tee_size": 2305024,
+      "tee2_tee_sha256": "e613db5bbdbf4592dbfb08faf9fdf5c16227a1f4f538fe4adbc178b52ac295f9"
+    },
+    {
+      "name": "ns6561",
+      "description": "Fire OS NS6561/4955 (PL 20230726, ATF 0xE600)",
+      "boot0_tail_sha256": "d0650f4839b885da4c2f81054d2938067b691c8a7e09413d64339ed0ddc575ca",
+      "boot0_after_donor_sha256": "add1bc4a9f6b0890dbe43d6e1764ad59242547e82579c2b62fcbece918d4255a",
+      "oem_code_sha256": "6f242ad255ba51ac92d992af5dd9104fd386a98a5c23543ad6b55ae5186512a2",
+      "tee1_blocks_sha256": {
+        "0": "c447047cf717217dfb6d0025c428bf46218553f02ece95121dc477c248522ab6",
+        "1": "b6b5ef9f6ac25897768cb8f64f64d93edf770b5b2d492a37fe014b3e1e720b05",
+        "2": "9df2d2d8a1ee0f168bb3ea8f08f745c36d540291caffed56de0933bf7bc099f8",
+        "3": "fcddfd41c57d4b1721901746c34be0ca4368cc4d9604a53f2a507175f75777c0",
+        "4": "a74ee3fbbf335a4956f3ac3319c70db6e9232f24372f8a6d8fde747d604e0f8e",
+        "11": "3b874d3ba46c638fc3094f8e92fb744ca974893873f8885f54e23760f9b6311b"
+      },
+      "tee2_atf_offset": 0,
+      "tee2_atf_size": 58880,
+      "tee2_atf_sha256": "830798ba8fe05562c2a69f704334ce7bb14fd8e10e68576ce2dd3087de512816",
+      "tee2_tee_offset": 59392,
+      "tee2_tee_size": 2305024,
+      "tee2_tee_sha256": "ea101a805cd0a47e2c1519e46f09cae74a49a4a39a9b2f16b2f41ac65bbeb6ac"
+    }
+  ],
+  "donor_ota": {
+    "version": "Fire OS 6.5.4.8 (NS6548/3252)",
+    "url": "https://d1s31zyz7dcc2d.cloudfront.net/9706cd977e5ea2ca8a021c3cadb620ce/update-kindle-crumpet-NS6548_user_3252_0005805749380.bin",
+    "ota_md5": "51fd9be15b07b0dbba8e432e7800ffbb",
+    "preloader_sha256": "a5b30bff5dc20e7f426e45197b77f175a6d986ecb9329c6e96767b21a04cd2a5",
+    "preloader_size": 184320,
+    "atf_sha256": "7a67d27a1daf5738d0ebeae3c2b9eb9646381f65936b13af8cbeb2f8ff0cd039",
+    "atf_size": 59392,
+    "boot_kernel_sha256": "bb94b3db6164b1154a4be2ac1576850df2a27f7e4938ad4a9608207a5b540179",
+    "boot_kernel_size": 6607975,
+    "lk_sha256": "82794651a7f977dcd67adec52eabd19db0c09897ef68445d2dc8335c30b496bf",
+    "lk_size": 233472
+  },
+  "supported_recovery_kernels": {
+    "bb94b3db6164b1154a4be2ac1576850df2a27f7e4938ad4a9608207a5b540179": "Fire OS 6.5.4.8 (NS6548/3252) stock zImage-dtb",
+    "b269d87c58859e549ad204107841a4d3b420eed17167bcd32be25c86952a3b5b": "Fire OS 6.5.7.4 (NS65741/8149) stock zImage-dtb",
+    "0ea78c5250d4c431b3856a8079d47cf0de0ff2e267b4d53536889715f26a540d": "Fire OS 6.5.7.5 (2025-11-28) stock zImage-dtb",
+    "9feec449569221dd7830ecc4b60b7bd0024730a1e29aac5f2405b6136a3ca9ef": "Fire OS 6574.1 (NS65741/8149) doebrite stock zImage-dtb (zstd SquashFS)"
+  },
+  "source": "Self-authored loader pieces; OEM donor components extracted from official Fire OS 6.5.4.8 (NS6548/3252) OTA",
+  "dummy_meid": "EchoMuseDummyID1",
+  "hardware_profile": "Crumpet PVT; 256 MiB RAM; 512 MiB NAND",
+  "recovery_kernel_ota": {
+    "version": "Fire OS 6574.1 (NS65741/8149) doebrite",
+    "url": "https://d1s31zyz7dcc2d.cloudfront.net/2026/9/29/cf236fe0-789b-49b9-942f-89279359873b/update-kindle-doebrite-NS65741_user_8149_0013222532484.bin",
+    "ota_md5": "e616bd27c83013bf650e4140699989bb",
+    "boot_kernel_sha256": "9feec449569221dd7830ecc4b60b7bd0024730a1e29aac5f2405b6136a3ca9ef",
+    "boot_kernel_size": 6184759,
+    "source": "Official Amazon Doebrite OTA; contains amzn,crumpet-pvt and amzn,doebrite-pvt DTBs and CONFIG_SQUASHFS_ZSTD"
+  }
+}

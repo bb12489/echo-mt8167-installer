@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+donor-cache/
+private-backups/
+crumpet-recovery.bin
+crumpet-recovery.json
+doebrite-recovery.bin
+doebrite-recovery.json
+echomuse-install.json
+*.partial
